@@ -711,8 +711,8 @@ time:
 canbus:
 - platform: esp32_can
   id: my_can
-  tx_pin: GPIO5  # Verify physical connection to SN65HVD230's D (pin 9)
-  rx_pin: GPIO4  # Verify physical connection to SN65HVD230's R (pin 8)
+  tx_pin: GPIO5
+  rx_pin: GPIO4
   can_id: 0x680
   use_extended_id: false
   bit_rate: 20kbps
@@ -765,22 +765,22 @@ canbus:
           return;
         }        
         if(ei->EnglishName == "FLOW_RATE") {
-          id(FLOW_RATE).publish_state(std::stof(value));
+          id(FLOW_RATE).publish_state(std::stod(value) / 100);
           return;
         }
         if(ei->EnglishName == "CIRCUIT_PRESSURE") {
-          id(CIRCUIT_PRESSURE).publish_state(std::stof(value));
+          id(CIRCUIT_PRESSURE).publish_state(std::stod(value) / 100 );
           return;
         }
         if(ei->EnglishName == "SOURCE_PRESSURE") {
-          id(SOURCE_PRESSURE).publish_state(std::stof(value));
+          id(SOURCE_PRESSURE).publish_state(std::stod(value) / 100);
           return;
         }
 
         // POWER HEATING
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_HEATING_DAY_WH") { 
-          id(ELECTRICITY_INTAKE_HEATING_DAY_WH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_HEATING_DAY_WH).publish_state(std::stod(value) / 1000);
           return;
         }
 
@@ -793,18 +793,18 @@ canbus:
         }
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_HEATING_SUM_KWH") {
-          id(ELECTRICITY_INTAKE_HEATING_SUM_KWH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_HEATING_SUM_KWH).publish_state(std::stod(value));
           return;
         }
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_HEATING_SUM_MWH") {
-          id(ELECTRICITY_INTAKE_HEATING_SUM_MWH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_HEATING_SUM_MWH).publish_state(std::stod(value));
           id(ELECTRICITY_INTAKE_HEATING_SUM).publish_state(id(ELECTRICITY_INTAKE_HEATING_SUM_KWH).state / 1000 + id(ELECTRICITY_INTAKE_HEATING_SUM_MWH).state);
           return;
         }
 
         if(ei->EnglishName == "HEAT_YIELD_HEATING_DAY_WH") {
-          id(HEAT_YIELD_HEATING_DAY_WH).publish_state(std::stof(value));
+          id(HEAT_YIELD_HEATING_DAY_WH).publish_state(std::stod(value) / 1000);
           return;
         }
 
@@ -816,12 +816,12 @@ canbus:
         }
 
         if(ei->EnglishName == "HEAT_YIELD_HEATING_SUM_KWH") {
-          id(HEAT_YIELD_HEATING_SUM_KWH).publish_state(std::stof(value));
+          id(HEAT_YIELD_HEATING_SUM_KWH).publish_state(std::stod(value));
           return;
         }        
 
         if(ei->EnglishName == "HEAT_YIELD_HEATING_SUM_MWH") {
-          id(HEAT_YIELD_HEATING_SUM_MWH).publish_state(std::stof(value));
+          id(HEAT_YIELD_HEATING_SUM_MWH).publish_state(std::stod(value));
           id(HEAT_YIELD_HEATING_SUM).publish_state(id(HEAT_YIELD_HEATING_SUM_KWH).state  / 1000 + id(HEAT_YIELD_HEATING_SUM_MWH).state);
           return;
         }
@@ -829,7 +829,7 @@ canbus:
         // POWER DHW
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_DHW_DAY_WH") {
-          id(ELECTRICITY_INTAKE_DHW_DAY_WH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_DHW_DAY_WH).publish_state(std::stod(value) / 1000);
           return;
         }
 
@@ -841,18 +841,18 @@ canbus:
         }
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_DHW_SUM_KWH") {
-          id(ELECTRICITY_INTAKE_DHW_SUM_KWH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_DHW_SUM_KWH).publish_state(std::stod(value));
           return;
         }
 
         if(ei->EnglishName == "ELECTRICITY_INTAKE_DHW_SUM_MWH") {
-          id(ELECTRICITY_INTAKE_DHW_SUM_MWH).publish_state(std::stof(value));
+          id(ELECTRICITY_INTAKE_DHW_SUM_MWH).publish_state(std::stod(value));
           id(ELECTRICITY_INTAKE_DHW_SUM).publish_state(id(ELECTRICITY_INTAKE_DHW_SUM_KWH).state / 1000 + id(ELECTRICITY_INTAKE_DHW_SUM_MWH).state);
           return;
         }
 
         if(ei->EnglishName == "HEATING_DHW_DAY_WH") {
-          id(HEATING_DHW_DAY_WH).publish_state(std::stof(value));
+          id(HEATING_DHW_DAY_WH).publish_state(std::stod(value) / 1000);
           return;
         }       
 
@@ -864,12 +864,12 @@ canbus:
         }
 
         if(ei->EnglishName == "HEATING_DHW_SUM_KWH") {
-          id(HEATING_DHW_SUM_KWH).publish_state(std::stof(value));
+          id(HEATING_DHW_SUM_KWH).publish_state(std::stod(value));
           return;
         }
 
         if(ei->EnglishName == "HEATING_DHW_SUM_MWH") {
-          id(HEATING_DHW_SUM_MWH).publish_state(std::stof(value));
+          id(HEATING_DHW_SUM_MWH).publish_state(std::stod(value));
           id(HEATING_DHW_SUM).publish_state(id(HEATING_DHW_SUM_KWH).state  / 1000 + id(HEATING_DHW_SUM_MWH).state);
           return;
         }
