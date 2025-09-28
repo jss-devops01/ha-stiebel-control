@@ -7,3 +7,5 @@ secrets.yaml
 # Added by cargo
 
 /target
+.esphome/
+tmp/
